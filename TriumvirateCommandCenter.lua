@@ -1,3 +1,5 @@
+TCC = TCC or {}
+
 function AddCheckboxControl(parent, text, checked)
 	local label = parent:CreateFontString(nil, "OVERLAY", "GameFontWhite")
 	label:SetPoint("TOPLEFT", parent, "TOPLEFT", 15, -50)
@@ -6,7 +8,17 @@ function AddCheckboxControl(parent, text, checked)
 	local checkbox = CreateFrame("CheckButton", nil, parent, "InterfaceOptionsCheckButtonTemplate")
 	checkbox:SetPoint("LEFT", label, "RIGHT", 30, -2)
 	checkbox:SetChecked(checked)
+end
 
+function AddButtonControl(parent, text, command, anchor)
+	local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+	button:SetSize(140, 24)
+	button:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -20)
+	button:SetText(text)
+	button:SetScript("OnClick", function()
+		print("Attempting =npcreset on targeted NPC")
+		SendChatMessage("=npcreset", "SAY")
+	end)
 end
 
 local yPos = -15
@@ -41,6 +53,8 @@ function AddDropDownControl(parent, labeltext, options, defaultvalue, command)
 	UIDropDownMenu_SetSelectedValue(dropdown, defaultvalue or options[1].value)
 	
 	yPos = yPos - 30
+	
+	return label
 end
 
 function AddOptionsPanel(name, parent)	
@@ -86,7 +100,9 @@ function TryBuildOptionsPanel()
 		{ text = "off" },
 		{ text = "on" },
 	}
-	AddDropDownControl(configPanel, "AOE Loot", aoelootOptions, aoeLoot, ".aoeloot ")
+	anchor = AddDropDownControl(configPanel, "AOE Loot", aoelootOptions, aoeLoot, ".aoeloot ")
+
+	AddButtonControl(configPanel, "Reset stuck NPC", "=npcreset", anchor)
 end
 
 local function OnSystemMessage(msg)
@@ -121,3 +137,7 @@ eventframe:SetScript("OnEvent", function(self, event, ...)
 		OnSystemMessage(...)
 	end
 end)
+
+function TCC:Show()
+	InterfaceOptionsFrame_OpenToCategory("Triumvirate Control Center")
+end
