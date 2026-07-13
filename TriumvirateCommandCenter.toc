@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Triumvirate Command Center
+## Notes: Allows editing of . command values through the Interface -> Addons menu.
+## Author: Cuddle
+## Version: 0.1
+
+TriumvirateCommandCenter.lua
